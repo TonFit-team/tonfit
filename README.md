@@ -1,36 +1,27 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# 톤핏 (TonFit)
 
-## Getting Started
+보내기 전에, 받는 사람에 맞는 말투로 바꿔 주는 AI 메시지 톤 변환 서비스
 
-First, run the development server:
+## 시작하기
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+Node.js 24 기준입니다.
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+1. `npm install`
+2. `.env.example` 을 `.env.local` 로 복사하고 `GEMINI_API_KEY` 를 넣습니다. (키는 절대 커밋하지 않습니다)
+3. `npm run dev` 실행 후 http://localhost:3000 접속
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+PR 을 올리기 전에 `npm run lint` 와 `npm run build` 를 확인해 주세요.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## 담당별 파일
 
-## Learn More
+| 담당 | 파일 |
+|---|---|
+| 1. AI 변환 | `app/api/convert/route.ts` |
+| 2. 카테고리 | `components/CategorySection.tsx`, `data/defaultCategories.ts` |
+| 3. 입력 + 첫 변환 | `components/InputSection.tsx` |
+| 4. 결과 + 추가 수정 | `components/ResultSection.tsx` |
+| 공통 (바꾸기 전에 공유) | `types/index.ts`, `app/page.tsx` |
 
-To learn more about Next.js, take a look at the following resources:
+## 기술 스택
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Next.js, TypeScript, Tailwind CSS, Gemini API, Vercel
