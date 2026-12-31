@@ -39,20 +39,6 @@ export default function Home() {
           />
         </div>
       </div>
-
-      <p
-        aria-live="polite"
-        className="mt-8 text-sm whitespace-pre-line text-muted"
-      >
-        {category ? (
-          <>
-            <strong className="text-foreground">{category.name}</strong> 말투:{" "}
-            {category.description}
-          </>
-        ) : (
-          "메시지를 받을 사람을 골라 주세요."
-        )}
-      </p>
     </main>
   );
 }
