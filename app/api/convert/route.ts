@@ -1,4 +1,5 @@
 import { ApiError, GoogleGenAI, ThinkingLevel } from "@google/genai";
+import { toCasualSpelling } from "@/lib/casualSpelling";
 import type { ConvertRequest, ConvertResponse } from "@/types";
 
 const MODEL = "gemini-3.5-flash-lite";
@@ -99,6 +100,7 @@ function parseRequest(body: unknown): ConvertRequest | string {
     category: {
       name: category.name.trim(),
       description: category.description.trim(),
+      casualSpelling: category.casualSpelling === true,
     },
   };
   if (revision === undefined) return request;
@@ -140,6 +142,9 @@ export async function POST(request: Request) {
   const input = parseRequest(body);
   if (typeof input === "string") return reply({ error: input }, 400);
 
+  // 맞춤법 바꾸기는 AI 가 아니라 아래에서 코드로 하므로 프롬프트에는 넣지 않습니다.
+  const { casualSpelling, ...category } = input.category;
+
   const apiKey = process.env.GEMINI_API_KEY;
   if (!apiKey) {
     console.error("[convert] GEMINI_API_KEY가 설정되지 않았습니다.");
@@ -151,7 +156,7 @@ export async function POST(request: Request) {
     const ai = new GoogleGenAI({ apiKey });
     const response = await ai.models.generateContent({
       model: MODEL,
-      contents: JSON.stringify(input),
+      contents: JSON.stringify({ ...input, category }),
       config: {
         systemInstruction: SYSTEM_INSTRUCTION,
         // 원문에 없는 내용을 덧붙이는 일을 줄이려고 낮게 둡니다.
@@ -167,7 +172,7 @@ export async function POST(request: Request) {
       console.error("[convert] 결과 없음", response.candidates?.[0]?.finishReason);
       return reply({ error: "변환 결과를 받지 못했어요. 다시 시도해 주세요." }, 502);
     }
-    return reply({ result });
+    return reply({ result: casualSpelling ? toCasualSpelling(result) : result });
   } catch (error) {
     if (signal.aborted) {
       console.error("[convert] 시간 초과");

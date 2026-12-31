@@ -8,13 +8,15 @@ export type Category = {
   description: string;
   /** 기본 카테고리면 true, 사용자가 추가했으면 false */
   isDefault: boolean;
+  /** true 면 결과의 받침 ㅆ 을 ㅅ 으로 바꿉니다. 예: "했어" → "햇어" */
+  casualSpelling?: boolean;
 };
 
 /** POST /api/convert 요청 */
 export type ConvertRequest = {
   /** 사용자가 처음 입력한 원문 */
   message: string;
-  category: Pick<Category, "name" | "description">;
+  category: Pick<Category, "name" | "description" | "casualSpelling">;
   /** 추가 수정일 때만 보냅니다. */
   revision?: {
     previousResult: string;
