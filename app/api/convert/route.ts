@@ -1,4 +1,4 @@
-import { ApiError, GoogleGenAI } from "@google/genai";
+import { ApiError, GoogleGenAI, ThinkingLevel } from "@google/genai";
 import type { ConvertRequest, ConvertResponse } from "@/types";
 
 const MODEL = "gemini-3.5-flash-lite";
@@ -17,6 +17,8 @@ revision이 있으면 previousResult를 instruction에 맞게 고친다.
 
 규칙:
 - 원문의 뜻, 사실, 날짜, 숫자, 이름을 유지한다.
+- 문장의 목적을 유지한다. 상대에게 시키거나 부탁하는 말은 부탁으로, 질문은 질문으로, 내 상황을 알리는 말은 알림으로 쓴다. 행동하는 사람이 상대인지 나인지도 바꾸지 않는다.
+- "~해", "~와", "~내"처럼 끝나는 반말에 "나", "내가", "우리"가 없고 상대가 할 행동이면 부탁이다. 존댓말로는 "~해 주세요"나 "~ 부탁드립니다"로 바꾼다. "~하겠습니다"는 원문에서 내가 하겠다고 한 일에만 쓴다.
 - 시간은 원문에 적힌 글자 그대로 옮긴다. 원문에 오전/오후가 없으면 붙이지 않고, 있으면 빼지 않는다.
 - 원문에 없는 이유, 약속, 계획, 후속 조치를 덧붙이지 않는다. "미리 처리해 두겠습니다", "나중에 연락드리겠습니다" 같은 말도 원문에 없으면 쓰지 않는다.
 - 원문에 없는 직함이나 이름(팀장님, 부장님 등)으로 부르지 않는다. category.name이 "선생님"처럼 그대로 부를 수 있는 호칭일 때만 써도 된다.
@@ -31,6 +33,12 @@ revision이 있으면 previousResult를 instruction에 맞게 고친다.
 좋음: 죄송하지만 5시까지 자료를 보내드리기 어렵습니다.
 나쁨: 팀장님, 5시까지 자료를 보내드리기 어렵습니다. 내일까지 보내드리겠습니다.
 나쁜 이유: 원문에 없는 "팀장님"과 "내일까지 보내드리겠습니다"를 지어냈다.
+
+예시 (받는 사람: 단체 채팅방)
+원문: 내일까지 신청서 내
+좋음: 내일까지 신청서를 제출해 주세요.
+나쁨: 내일까지 신청서를 제출하겠습니다.
+나쁜 이유: 상대에게 부탁하는 말을 내가 하겠다는 말로 바꿨다.
 
 출력하기 전에 원문에 없는 호칭, 약속, 정보가 있으면 지운다.`;
 
@@ -133,6 +141,8 @@ export async function POST(request: Request) {
         systemInstruction: SYSTEM_INSTRUCTION,
         // 원문에 없는 내용을 덧붙이는 일을 줄이려고 낮게 둡니다.
         temperature: 0.3,
+        // 생각 없이 바로 답하면 부탁("모여")을 알림("모이겠습니다")으로 바꾸는 일이 있습니다.
+        thinkingConfig: { thinkingLevel: ThinkingLevel.MEDIUM },
         abortSignal: signal,
       },
     });
