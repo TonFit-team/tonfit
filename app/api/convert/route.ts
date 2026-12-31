@@ -4,7 +4,7 @@ import type { ConvertRequest, ConvertResponse } from "@/types";
 const MODEL = "gemini-3.5-flash-lite";
 const TIMEOUT_MS = 15_000;
 
-const MAX_MESSAGE = 2000;
+const MAX_MESSAGE = 500;
 const MAX_INSTRUCTION = 200;
 const MAX_CATEGORY_NAME = 50;
 const MAX_CATEGORY_DESCRIPTION = 500;
