@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, type FormEvent } from "react";
-import type { Category } from "@/types";
+import type { Category, ConvertRequest } from "@/types";
 
 type Props = {
   /** 사용자가 처음 입력한 원문 */
@@ -54,19 +54,20 @@ export default function ResultPanel({
     setIsLoading(true);
     setError("");
 
+    const body: ConvertRequest = {
+      message,
+      category: {
+        name: category.name,
+        description: category.description,
+      },
+      revision: { previousResult, instruction: request },
+    };
+
     try {
       const response = await fetch("/api/convert", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          message,
-          category: {
-            name: category.name,
-            description: category.description,
-          },
-          previousResult,
-          request,
-        }),
+        body: JSON.stringify(body),
       });
       const data: { result?: string; error?: string } = await response.json();
       // 그사이에 새로 변환했다면 늦게 온 응답은 버립니다.
