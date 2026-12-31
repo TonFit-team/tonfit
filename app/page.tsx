@@ -10,14 +10,31 @@ export default function Home() {
   const [category, setCategory] = useState<Category | null>(null);
 
   return (
-    <main className="mx-auto flex w-full max-w-2xl flex-col gap-4 p-6">
-      <header>
-        <h1 className="text-2xl font-bold">톤핏</h1>
-        <p className="opacity-70">받는 사람에 맞는 말투로 바꿔 드려요.</p>
-      </header>
-      <InputSection />
+    <main className="mx-auto w-full max-w-[992px] px-4 pt-6 pb-28 sm:pt-10">
       <CategorySection selected={category} onSelect={setCategory} />
-      <ResultSection />
+
+      <div className="mt-6 grid overflow-hidden rounded-3xl border border-line bg-card shadow-lg shadow-black/5 md:min-h-[340px] md:grid-cols-2">
+        <div className="min-h-52 min-w-0 p-6">
+          <InputSection />
+        </div>
+        <div className="min-h-52 min-w-0 border-t border-line bg-card-alt p-6 md:border-t-0 md:border-l">
+          <ResultSection />
+        </div>
+      </div>
+
+      <p
+        aria-live="polite"
+        className="mt-8 text-sm whitespace-pre-line text-muted"
+      >
+        {category ? (
+          <>
+            <strong className="text-foreground">{category.name}</strong> 말투:{" "}
+            {category.description}
+          </>
+        ) : (
+          "메시지를 받을 사람을 골라 주세요."
+        )}
+      </p>
     </main>
   );
 }
