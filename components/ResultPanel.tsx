@@ -6,7 +6,7 @@ import type { Category, ConvertRequest } from "@/types";
 type Props = {
   /** 사용자가 처음 입력한 원문 */
   message: string;
-  category: Pick<Category, "id" | "name" | "description"> | null;
+  category: Category | null;
   result: string;
   onResultChange: (result: string) => void;
 };
@@ -59,6 +59,7 @@ export default function ResultPanel({
       category: {
         name: category.name,
         description: category.description,
+        casualSpelling: category.casualSpelling,
       },
       revision: { previousResult, instruction: request },
     };

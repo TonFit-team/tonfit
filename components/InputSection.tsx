@@ -34,6 +34,7 @@ export default function InputSection({ category, onConverted }: Props) {
       category: {
         name: category.name,
         description: category.description,
+        casualSpelling: category.casualSpelling,
       },
     };
 
