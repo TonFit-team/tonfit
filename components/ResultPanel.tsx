@@ -69,7 +69,11 @@ export default function ResultPanel({
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(body),
       });
-      const data: { result?: string; error?: string } = await response.json();
+      // Vercel 이 호출 횟수를 넘겨 막으면 본문이 JSON 이 아닐 수 있어 먼저 확인합니다.
+      const data: { result?: string; error?: string } =
+        response.status === 429
+          ? { error: "지금 요청이 많아요. 잠시 후 다시 시도해 주세요." }
+          : await response.json();
       // 그사이에 새로 변환했다면 늦게 온 응답은 버립니다.
       if (latestResult.current !== previousResult) return;
 
