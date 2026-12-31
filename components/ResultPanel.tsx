@@ -14,7 +14,7 @@ type Props = {
 const QUICK_REQUESTS = ["더 짧게", "덜 딱딱하게", "더 공손하게"];
 
 const BUTTON_CLASS =
-  "cursor-pointer rounded-full border border-foreground/20 px-4 py-2 text-sm transition-colors hover:border-foreground/60 disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:border-foreground/20";
+  "cursor-pointer rounded-xl border border-line bg-card px-4 py-2 text-sm font-semibold transition-colors hover:border-muted disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:border-line";
 
 export default function ResultPanel({
   message,
@@ -95,11 +95,11 @@ export default function ResultPanel({
   const disabled = isLoading || !category;
 
   return (
-    <section className="rounded-lg border p-4">
+    <section className="flex h-full flex-col">
       <div className="flex items-center justify-between gap-2">
-        <h2 className="font-semibold">변환 결과</h2>
+        <h2 className="text-sm font-semibold text-primary">바꾼 말</h2>
         {result && (
-          <button type="button" onClick={copy} className={BUTTON_CLASS}>
+          <button type="button" onClick={copy} className={`-my-2.5 ${BUTTON_CLASS}`}>
             <span aria-live="polite">
               {copiedText === result ? "복사됨" : "복사"}
             </span>
@@ -108,21 +108,21 @@ export default function ResultPanel({
       </div>
 
       {!result ? (
-        <p className="mt-3 text-sm opacity-60">
+        <p className="mt-3 text-muted">
           메시지를 입력하고 받는 사람을 고른 뒤 변환하면 여기에 결과가 나와요.
         </p>
       ) : (
         <>
           <p
             aria-busy={isLoading}
-            className={`mt-3 whitespace-pre-wrap break-words rounded-lg bg-foreground/5 p-3 ${
+            className={`mt-3 flex-1 text-lg whitespace-pre-wrap ${
               isLoading ? "opacity-50" : ""
             }`}
           >
             {result}
           </p>
 
-          <div className="mt-3 flex flex-wrap gap-2">
+          <div className="mt-6 flex flex-wrap gap-2">
             {QUICK_REQUESTS.map((request) => (
               <button
                 key={request}
@@ -145,7 +145,7 @@ export default function ResultPanel({
               aria-label="추가 수정 요청"
               placeholder="예: 이모티콘 넣어 줘"
               // 16px 보다 작으면 iOS 에서 입력할 때 화면이 확대됩니다.
-              className="min-w-0 flex-1 rounded-full border border-foreground/20 bg-transparent px-4 py-2 text-base disabled:opacity-40"
+              className="min-w-0 flex-1 rounded-xl border border-line bg-card px-4 py-2 text-base disabled:opacity-40"
             />
             <button
               type="submit"
@@ -157,7 +157,7 @@ export default function ResultPanel({
           </form>
 
           {isLoading && (
-            <p role="status" className="mt-2 text-sm opacity-70">
+            <p role="status" className="mt-2 text-sm text-muted">
               고치는 중이에요…
             </p>
           )}
@@ -165,7 +165,7 @@ export default function ResultPanel({
       )}
 
       {error && (
-        <p role="alert" className="mt-2 text-sm text-red-600 dark:text-red-400">
+        <p role="alert" className="mt-2 text-sm text-danger">
           {error}
         </p>
       )}

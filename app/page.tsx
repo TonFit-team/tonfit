@@ -3,11 +3,14 @@
 import { useState } from "react";
 import CategorySection from "@/components/CategorySection";
 import InputSection from "@/components/InputSection";
-import ResultSection from "@/components/ResultSection";
+import ResultPanel from "@/components/ResultPanel";
 import type { Category } from "@/types";
 
 export default function Home() {
   const [category, setCategory] = useState<Category | null>(null);
+  // TODO(3번): 첫 변환에 성공하면 setMessage(원문), setResult(결과)를 불러 주세요.
+  const [message] = useState("");
+  const [result, setResult] = useState("");
 
   return (
     <main className="mx-auto w-full max-w-[992px] px-4 pt-6 pb-28 sm:pt-10">
@@ -18,7 +21,12 @@ export default function Home() {
           <InputSection />
         </div>
         <div className="min-h-52 min-w-0 border-t border-line bg-card-alt p-6 md:border-t-0 md:border-l">
-          <ResultSection />
+          <ResultPanel
+            message={message}
+            category={category}
+            result={result}
+            onResultChange={setResult}
+          />
         </div>
       </div>
 
