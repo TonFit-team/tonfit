@@ -5,8 +5,8 @@ import type { Category, ConvertRequest } from "@/types";
 
 type Props = {
   category: Category | null;
-  /** 첫 변환에 성공하면 원문과 결과를 함께 알려 줍니다. */
-  onConverted: (message: string, result: string) => void;
+  /** 첫 변환에 성공하면 원문, 변환에 쓴 카테고리, 결과를 함께 알려 줍니다. */
+  onConverted: (message: string, category: Category, result: string) => void;
 };
 
 // app/api/convert/route.ts 의 MAX_MESSAGE 와 같은 값이어야 합니다.
@@ -49,7 +49,7 @@ export default function InputSection({ category, onConverted }: Props) {
         setError(data.error || "변환하지 못했어요. 다시 시도해 주세요.");
         return;
       }
-      onConverted(message, data.result);
+      onConverted(message, category, data.result);
     } catch {
       setError("연결에 실패했어요. 잠시 후 다시 시도해 주세요.");
     } finally {

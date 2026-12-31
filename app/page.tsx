@@ -9,6 +9,10 @@ import type { Category } from "@/types";
 export default function Home() {
   const [category, setCategory] = useState<Category | null>(null);
   const [message, setMessage] = useState("");
+  // 변환한 뒤에 받는 사람을 바꿔도 추가 수정은 변환할 때의 말투로 합니다.
+  const [convertedCategory, setConvertedCategory] = useState<Category | null>(
+    null,
+  );
   const [result, setResult] = useState("");
 
   return (
@@ -19,8 +23,9 @@ export default function Home() {
         <div className="min-h-52 min-w-0 p-6">
           <InputSection
             category={category}
-            onConverted={(message, result) => {
+            onConverted={(message, category, result) => {
               setMessage(message);
+              setConvertedCategory(category);
               setResult(result);
             }}
           />
@@ -28,7 +33,7 @@ export default function Home() {
         <div className="min-h-52 min-w-0 border-t border-line bg-card-alt p-6 md:border-t-0 md:border-l">
           <ResultPanel
             message={message}
-            category={category}
+            category={convertedCategory}
             result={result}
             onResultChange={setResult}
           />
