@@ -46,9 +46,11 @@ export default function CategorySection({ selected, onSelect }: Props) {
   }
 
   return (
-    <section className="rounded-lg border p-4">
-      <h2 className="font-semibold">받는 사람</h2>
-      <div className="mt-3 flex flex-wrap gap-2">
+    <section>
+      <h1 className="text-2xl font-bold tracking-tight sm:text-3xl">
+        누구에게 보낼 말인가요?
+      </h1>
+      <div className="mt-6 flex flex-wrap items-center gap-2">
         {categories.map((category) => {
           const isSelected = category.id === selected?.id;
           return (
@@ -57,10 +59,10 @@ export default function CategorySection({ selected, onSelect }: Props) {
               type="button"
               aria-pressed={isSelected}
               onClick={() => handleSelect(category)}
-              className={`cursor-pointer rounded-full border px-4 py-2 text-sm transition-colors ${
+              className={`cursor-pointer rounded-xl border px-4 py-2.5 text-[15px] font-semibold transition-colors ${
                 isSelected
-                  ? "border-foreground bg-foreground text-background"
-                  : "border-foreground/20 hover:border-foreground/60"
+                  ? "border-primary bg-primary-soft text-primary"
+                  : "border-line bg-card hover:border-muted"
               }`}
             >
               {category.name}
@@ -70,42 +72,31 @@ export default function CategorySection({ selected, onSelect }: Props) {
         <button
           type="button"
           onClick={() => setFormMode("add")}
-          className="cursor-pointer rounded-full border border-dashed border-foreground/40 px-4 py-2 text-sm hover:border-foreground"
+          className="cursor-pointer px-3 py-2.5 text-[15px] font-semibold text-muted hover:text-foreground"
         >
           + 추가
         </button>
+        {selected && !selected.isDefault && formMode === "closed" && (
+          <div className="flex text-sm font-semibold">
+            <button
+              type="button"
+              onClick={() => setFormMode("edit")}
+              className="cursor-pointer px-2 py-2.5 text-muted hover:text-foreground"
+            >
+              수정
+            </button>
+            <button
+              type="button"
+              onClick={() => handleRemove(selected)}
+              className="cursor-pointer px-2 py-2.5 text-danger hover:opacity-70"
+            >
+              삭제
+            </button>
+          </div>
+        )}
       </div>
 
-      {formMode === "closed" ? (
-        <div className="mt-3 flex items-start justify-between gap-4 text-sm">
-          <p
-            className="min-w-0 break-words whitespace-pre-line opacity-70"
-            aria-live="polite"
-          >
-            {selected
-              ? selected.description
-              : "메시지를 받을 사람을 골라 주세요."}
-          </p>
-          {selected && !selected.isDefault && (
-            <div className="flex shrink-0 gap-3">
-              <button
-                type="button"
-                onClick={() => setFormMode("edit")}
-                className="cursor-pointer underline"
-              >
-                수정
-              </button>
-              <button
-                type="button"
-                onClick={() => handleRemove(selected)}
-                className="cursor-pointer text-red-500 underline"
-              >
-                삭제
-              </button>
-            </div>
-          )}
-        </div>
-      ) : (
+      {formMode !== "closed" && (
         <CategoryForm
           key={editing?.id ?? "add"}
           initial={editing ?? undefined}

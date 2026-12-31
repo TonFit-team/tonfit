@@ -35,14 +35,14 @@ export default function CategoryForm({
   }
 
   const fieldClass =
-    "rounded-md border border-foreground/20 bg-transparent px-3 py-2 text-sm";
+    "rounded-lg border border-line bg-background px-3 py-2 text-base font-normal text-foreground";
 
   return (
     <form
       onSubmit={handleSubmit}
-      className="mt-3 flex flex-col gap-3 rounded-md border border-foreground/20 p-3"
+      className="mt-4 flex flex-col gap-4 rounded-2xl border border-line bg-card p-5"
     >
-      <label className="flex flex-col gap-1 text-sm">
+      <label className="flex flex-col gap-1.5 text-sm font-semibold text-muted">
         이름
         <input
           autoFocus
@@ -53,7 +53,7 @@ export default function CategoryForm({
           className={fieldClass}
         />
       </label>
-      <label className="flex flex-col gap-1 text-sm">
+      <label className="flex flex-col gap-1.5 text-sm font-semibold text-muted">
         말투 설명
         <textarea
           value={description}
@@ -65,21 +65,21 @@ export default function CategoryForm({
         />
       </label>
       {error && (
-        <p role="alert" className="text-sm text-red-500">
+        <p role="alert" className="text-sm text-danger">
           {error}
         </p>
       )}
-      <div className="flex justify-end gap-2 text-sm">
+      <div className="flex justify-end gap-2 text-[15px] font-semibold">
         <button
           type="button"
           onClick={onCancel}
-          className="cursor-pointer px-3 py-1.5 opacity-70 hover:opacity-100"
+          className="cursor-pointer px-4 py-2 text-muted hover:text-foreground"
         >
           취소
         </button>
         <button
           type="submit"
-          className="cursor-pointer rounded-md bg-foreground px-3 py-1.5 text-background"
+          className="cursor-pointer rounded-xl bg-primary px-4 py-2 text-on-primary hover:opacity-90"
         >
           저장
         </button>

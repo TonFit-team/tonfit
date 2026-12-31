@@ -1,29 +1,60 @@
 @import "tailwindcss";
 
+/* dark: 클래스는 <html data-theme="dark"> 일 때 적용됩니다. */
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  color-scheme: light;
+  --background: #f5f7fb;
+  --foreground: #12141c;
+  --card: #ffffff;
+  --card-alt: #fafbfd;
+  --line: #e2e5ed;
+  --muted: #5f6475;
+  --primary: #3355ff;
+  --primary-soft: #eaeeff;
+  --on-primary: #ffffff;
+  --danger: #d92d20;
 }
 
+[data-theme="dark"] {
+  color-scheme: dark;
+  --background: #12141c;
+  --foreground: #f1f3f8;
+  --card: #1b1c26;
+  --card-alt: #1f2130;
+  --line: #2e3140;
+  --muted: #a0a5b5;
+  --primary: #6b85ff;
+  --primary-soft: #252c4c;
+  --on-primary: #12141c;
+  --danger: #ff8a80;
+}
+
+/* bg-card, text-muted, border-line 처럼 쓰면 밝은/어두운 화면에 맞게 바뀝니다. */
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --color-primary: #3355ff;
+  --color-card: var(--card);
+  --color-card-alt: var(--card-alt);
+  --color-line: var(--line);
+  --color-muted: var(--muted);
+  --color-primary: var(--primary);
+  --color-primary-soft: var(--primary-soft);
+  --color-on-primary: var(--on-primary);
+  --color-danger: var(--danger);
   --color-ink: #12141c;
   --color-surface: #f1f3f8;
-  --font-sans: var(--font-geist-sans);
+  --font-sans: var(--font-geist-sans), "Apple SD Gothic Neo", "Malgun Gothic",
+    sans-serif;
   --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-geist-sans), "Apple SD Gothic Neo", "Malgun Gothic",
+    sans-serif;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
 }
