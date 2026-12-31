@@ -13,7 +13,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "톤핏 (TonFit)",
+  title: "톤핏 | 받는 사람에 맞는 말투로",
   description: "받는 사람에 맞는 말투로 바꿔 주는 AI 메시지 톤 변환 서비스",
 };
 
