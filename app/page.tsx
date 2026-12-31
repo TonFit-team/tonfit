@@ -8,8 +8,7 @@ import type { Category } from "@/types";
 
 export default function Home() {
   const [category, setCategory] = useState<Category | null>(null);
-  // TODO(3번): 첫 변환에 성공하면 setMessage(원문), setResult(결과)를 불러 주세요.
-  const [message] = useState("");
+  const [message, setMessage] = useState("");
   const [result, setResult] = useState("");
 
   return (
@@ -18,7 +17,13 @@ export default function Home() {
 
       <div className="mt-6 grid overflow-hidden rounded-3xl border border-line bg-card shadow-lg shadow-black/5 md:min-h-[340px] md:grid-cols-2">
         <div className="min-h-52 min-w-0 p-6">
-          <InputSection />
+          <InputSection
+            category={category}
+            onConverted={(message, result) => {
+              setMessage(message);
+              setResult(result);
+            }}
+          />
         </div>
         <div className="min-h-52 min-w-0 border-t border-line bg-card-alt p-6 md:border-t-0 md:border-l">
           <ResultPanel
